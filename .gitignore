@@ -1,0 +1,10 @@
+*.xcodeproj
+Secrets.xcconfig
+*/Info.plist
+*.entitlements
+.DS_Store
+build/
+build-test/
+DerivedData/
+server/.env
+server/data/

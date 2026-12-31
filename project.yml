@@ -1,0 +1,86 @@
+name: organyyyzer
+options:
+  developmentLanguage: it
+  deploymentTarget:
+    iOS: "26.0"
+configFiles: # BUNDLE_PREFIX, DEVELOPMENT_TEAM e backup: valgono per tutti i target
+  Debug: Secrets.xcconfig
+  Release: Secrets.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  organyyyzer:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies:
+      - target: organyyyzerWidgets
+    entitlements:
+      path: App/organyyyzer.entitlements
+      properties:
+        com.apple.security.application-groups: [group.$(BUNDLE_PREFIX).organyyyzer]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: organyyyzer
+        CFBundleDevelopmentRegion: it
+        CFBundleLocalizations: [it]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSSupportsLiveActivities: true
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [organyyyzer]
+        NSCalendarsFullAccessUsageDescription: organyyyzer mostra e crea i tuoi eventi nel Calendario, così restano sincronizzati con iCloud e gli altri account.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        AppGroup: group.$(BUNDLE_PREFIX).organyyyzer
+        BackupHost: $(BACKUP_HOST)
+        BackupToken: $(BACKUP_TOKEN)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).organyyyzer
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) APP" # codice condiviso che solo l'app esegue
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  organyyyzerWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Widgets, Shared]
+    entitlements:
+      path: Widgets/organyyyzerWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.$(BUNDLE_PREFIX).organyyyzer]
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: organyyyzer
+        CFBundleDevelopmentRegion: it
+        CFBundleLocalizations: [it]
+        NSCalendarsFullAccessUsageDescription: Il widget mostra i prossimi impegni del Calendario.
+        AppGroup: group.$(BUNDLE_PREFIX).organyyyzer
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).organyyyzer.widgets
+  organyyyzerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: organyyyzer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).organyyyzer.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  organyyyzer:
+    build:
+      targets:
+        organyyyzer: all
+    test:
+      targets: [organyyyzerTests]

@@ -1,0 +1,16 @@
+services:
+  organyyyzer:
+    build: .
+    container_name: organyyyzer
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/data   # creala prima (mkdir data): deve essere dell'utente 1000
+    expose:
+      - "3000"
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true
